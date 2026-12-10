@@ -143,11 +143,13 @@ nav a {
   font-weight:bold
 }
 
-.publication p {
+.publication p,
+.project-body p {
   margin:3px 0
 }
 
-.publication .venue {
+.publication .venue,
+.project-body .venue {
   font-style:italic
 }
 
