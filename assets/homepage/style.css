@@ -138,18 +138,20 @@ nav a {
   object-fit:cover
 }
 
+.publication img.project-image {
+  object-position:center 65%
+}
+
 .paper-title {
   font-size:17px;
   font-weight:bold
 }
 
-.publication p,
-.project-body p {
+.publication p {
   margin:3px 0
 }
 
-.publication .venue,
-.project-body .venue {
+.publication .venue {
   font-style:italic
 }
 
