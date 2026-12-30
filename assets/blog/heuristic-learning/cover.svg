@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 510" width="1200" height="510">
+  <defs>
+    <!-- Subtle editorial paper background -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCFAF7"/>
+      <stop offset="100%" stop-color="#F5F1EB"/>
+    </linearGradient>
+
+    <!-- Ultra-light architectural dot grid on right canvas -->
+    <pattern id="dotGrid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.0" fill="#94A3B8" fill-opacity="0.28"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1200" height="510" fill="url(#bgGrad)"/>
+  <rect x="650" y="0" width="550" height="510" fill="url(#dotGrid)"/>
+  <!-- Quiet vertical hairline separating typography & diagram -->
+  <line x1="650" y1="54" x2="650" y2="456" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Top accent bar -->
+  <rect x="72" y="64" width="42" height="4" rx="2" fill="#EA580C"/>
+
+  <!-- Left Editorial Typography Block -->
+  <g font-family="'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+    <!-- Kicker -->
+    <text x="72" y="100" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#EA580C">
+      HEURISTIC LEARNING · ZERO NEURAL NETS
+    </text>
+
+    <!-- Main Title (2 crisp lines, generous whitespace) -->
+    <text x="72" y="182" font-size="48" font-weight="700" fill="#0F172A">
+      用代码演化视觉算法
+    </text>
+    <text x="72" y="246" font-size="48" font-weight="700" fill="#0F172A">
+      逼近智能的边界
+    </text>
+
+    <!-- Clean subtitle -->
+    <text x="72" y="302" font-size="19" font-weight="400" fill="#475569">
+      17 轮无神经网络双目实测：超越经典 SOTA 与那堵“语义墙”
+    </text>
+
+    <!-- Minimalist stat pills -->
+    <g transform="translate(72, 354)">
+      <rect x="0" y="0" width="98" height="34" rx="17" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.2"/>
+      <text x="49" y="22" font-size="13.5" font-weight="700" fill="#C2410C" text-anchor="middle">0 神经网络</text>
+
+      <rect x="112" y="0" width="114" height="34" rx="17" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="169" y="22" font-size="13.5" font-weight="700" fill="#1E293B" text-anchor="middle">17 轮自主演化</text>
+
+      <rect x="240" y="0" width="114" height="34" rx="17" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="297" y="22" font-size="13.5" font-weight="700" fill="#1E293B" text-anchor="middle">误差腰斩 -51%</text>
+
+      <rect x="368" y="0" width="114" height="34" rx="17" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.2"/>
+      <text x="425" y="22" font-size="13.5" font-weight="700" fill="#6D28D9" text-anchor="middle">Code vs. AGI</text>
+    </g>
+
+    <!-- Quiet footer caption -->
+    <text x="72" y="446" font-size="13" fill="#94A3B8" letter-spacing="0.4">
+      Middlebury 2014  ·  ETH3D  ·  CUDA Pure Math  ·  Kolmogorov Complexity
+    </text>
+  </g>
+
+  <!-- Right Minimalist Architectural Illustration: Stereo Geometry + Code Planes + Semantic Wall -->
+  <g transform="translate(682, 52)">
+    <!-- Soft translucent semantic-wall zone on the far right -->
+    <rect x="358" y="22" width="104" height="360" rx="12" fill="#7C3AED" fill-opacity="0.08" stroke="#C4B5FD" stroke-width="1" stroke-opacity="0.6"/>
+
+    <!-- Epipolar baseline connecting Left & Right cameras -->
+    <line x1="48" y1="120" x2="48" y2="294" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4 5"/>
+
+    <!-- Stereo Rays -->
+    <g fill="none" stroke-linecap="round">
+      <!-- Converging geometric rays (solvable by pure code) -->
+      <line x1="48" y1="120" x2="212" y2="152" stroke="#EA580C" stroke-width="1.8" stroke-opacity="0.88"/>
+      <line x1="48" y1="120" x2="290" y2="216" stroke="#EA580C" stroke-width="1.4" stroke-opacity="0.50"/>
+      <line x1="48" y1="294" x2="212" y2="152" stroke="#0F172A" stroke-width="1.4" stroke-opacity="0.42"/>
+      <line x1="48" y1="294" x2="290" y2="216" stroke="#0F172A" stroke-width="1.8" stroke-opacity="0.72"/>
+
+      <!-- Dashed rays hitting the Semantic Wall -->
+      <line x1="48" y1="120" x2="394" y2="132" stroke="#7C3AED" stroke-width="1.3" stroke-dasharray="5 5" stroke-opacity="0.55"/>
+      <line x1="48" y1="294" x2="394" y2="274" stroke="#7C3AED" stroke-width="1.3" stroke-dasharray="5 5" stroke-opacity="0.55"/>
+    </g>
+
+    <!-- Front 3D Slanted Disparity Plane (warm translucent coral glass) -->
+    <polygon points="170,86 266,120 266,260 170,226" fill="#EA580C" fill-opacity="0.11" stroke="#EA580C" stroke-width="1.8"/>
+    <!-- Subtle geometric scanlines inside front plane -->
+    <g stroke="#EA580C" stroke-width="0.9" stroke-opacity="0.32">
+      <line x1="194" y1="94.5" x2="194" y2="234.5"/>
+      <line x1="218" y1="103" x2="218" y2="243"/>
+      <line x1="242" y1="111.5" x2="242" y2="251.5"/>
+    </g>
+
+    <!-- Back 3D Slanted Disparity Plane (cool translucent slate glass) -->
+    <polygon points="240,148 332,178 332,324 240,294" fill="#0F172A" fill-opacity="0.06" stroke="#1E293B" stroke-width="1.6"/>
+    <g stroke="#1E293B" stroke-width="0.9" stroke-opacity="0.22">
+      <line x1="263" y1="155.5" x2="263" y2="301.5"/>
+      <line x1="286" y1="163" x2="286" y2="309"/>
+      <line x1="309" y1="170.5" x2="309" y2="316.5"/>
+    </g>
+
+    <!-- Stereo Camera Nodes (L & R) -->
+    <g>
+      <circle cx="48" cy="120" r="19" fill="#FFFFFF" stroke="#EA580C" stroke-width="2.4"/>
+      <circle cx="48" cy="120" r="6.5" fill="#EA580C"/>
+      <text x="48" y="88" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#EA580C" text-anchor="middle">L</text>
+
+      <circle cx="48" cy="294" r="19" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.4"/>
+      <circle cx="48" cy="294" r="6.5" fill="#0F172A"/>
+      <text x="48" y="335" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">R</text>
+    </g>
+
+    <!-- Triangulated 3D correspondence points -->
+    <circle cx="212" cy="152" r="5.5" fill="#EA580C" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="290" cy="216" r="5.5" fill="#0F172A" stroke="#FFFFFF" stroke-width="2"/>
+
+    <!-- Semantic Wall dashed vertical boundary -->
+    <line x1="358" y1="22" x2="358" y2="382" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="6 5" stroke-opacity="0.85"/>
+    <circle cx="394" cy="132" r="4.5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+    <circle cx="394" cy="274" r="4.5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+
+    <!-- Clean Labels -->
+    <text x="218" y="54" font-family="'DejaVu Sans Mono', monospace" font-size="14" font-weight="700" fill="#EA580C" text-anchor="middle">
+      { d = ax + by + c }
+    </text>
+    <text x="410" y="56" font-family="'Noto Sans SC', 'PingFang SC', sans-serif" font-size="13.5" font-weight="700" fill="#6D28D9" text-anchor="middle">
+      语义墙
+    </text>
+    <text x="410" y="75" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#7C3AED" text-anchor="middle">
+      VFM Prior
+    </text>
+
+    <!-- Bottom architectural caption -->
+    <text x="190" y="382" font-family="'Noto Sans SC', 'PingFang SC', sans-serif" font-size="12.5" fill="#64748B" text-anchor="middle">
+      可观测几何 · 纯代码压缩区
+    </text>
+  </g>
+</svg>
