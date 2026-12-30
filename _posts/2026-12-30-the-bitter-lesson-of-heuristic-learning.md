@@ -19,12 +19,27 @@ summary: 从 17 轮纯代码演化双目立体匹配到拆解 365 字节灵巧�
 
 <figure>
   <img src="/assets/blog/heuristic-learning/evolution_curve.png" alt="纯代码双目立体匹配 17 轮自主演化轨迹">
-  <figcaption>零神经网络双目立体匹配在 Middlebury 2014 与 ETH3D 上的 17 轮自主演化曲线：开发集综合误差下降 62.0%（12.55% → 4.77%），未见测试集误差腰斩 50.9%（22.98% → 11.29%）。</figcaption>
+  <figcaption>图 1：零神经网络双目立体匹配在 Middlebury 2014 与 ETH3D 上的 17 轮自主迭代曲线——开发集综合误差下降 62.0%（12.55% → 4.77%），未见测试集误差腰斩 50.9%（22.98% → 11.29%）。</figcaption>
+</figure>
+
+<figure>
+  <img src="/assets/blog/heuristic-learning/pareto_curve.webp" alt="17 轮演化在 Dev 与未见 Val 上的精度-耗时帕累托前沿曲线">
+  <figcaption>图 2：17 轮自主演化在 Dev 与未见 Val 上的精度-耗时帕累托前沿推进（从 OpenCV SGBM 一路推进至双专家融合的 hl_v16b）。</figcaption>
+</figure>
+
+<figure>
+  <img src="/assets/blog/heuristic-learning/qualitative_comparison.webp" alt="真实双目场景 5 列对比：SGBM vs 零神经网络 hl_v16b vs GT 与误差图">
+  <figcaption>图 3：3 个真实双目场景的 5 列实测对比（左图 / SGBM HH / Ours hl_v16b / GT / 误差叠加）——前两行 Middlebury Adirondack 与 ETH3D delivery_area_2l 误差分别下降 7.6× 与 8.6×；第 3 行未见场景 Vintage 虽大幅优于 SGBM，但在反光电视屏与纯白表面清晰撞上了“语义可观测性墙”。</figcaption>
+</figure>
+
+<figure>
+  <img src="/assets/blog/heuristic-learning/gt_ours_error.webp" alt="Middlebury 真实场景 GT、hl_v16b 预测视差与连续误差图对比">
+  <figcaption>图 4：Middlebury 2014 真实场景（Adirondack、Motorcycle 与未见测试场景 Vintage）的 GT 视差、hl_v16b 预测结果与连续像素误差图（|Pred − GT|）。</figcaption>
 </figure>
 
 <figure>
   <img src="/assets/blog/heuristic-learning/sota_positioning.png" alt="Middlebury 2014 与 ETH3D 四梯队 SOTA 严格同口径全景定位">
-  <figcaption>Middlebury 2014（15H 官方加权 bad 2.0）与 ETH3D（bad 1.0）四梯队 SOTA 对比：纯代码演化出的算法超越了经典顶会方法与部分 2025 年无监督/零样本深度学习方法，但在白墙、镜面等无纹理区域与视觉基础模型之间仍隔着一道“语义可观测性墙”。</figcaption>
+  <figcaption>图 5：Middlebury 2014（15H 官方加权 bad 2.0）与 ETH3D（bad 1.0）四梯队 SOTA 对比：纯代码演化出的算法超越了经典顶会方法与部分 2025 年无监督/零样本深度学习方法，但在白墙、镜面等无纹理区域与视觉基础模型之间仍隔着一道“语义可观测性墙”。</figcaption>
 </figure>
 
 不过我越做越感觉疑惑，这个问题本来就不需要 NN 解决，NN 只是进一步把这个问题从 80 分推到了 90 分。那 Heuristic Learning 的范式和我让 agent 改任何一个代码有什么区别呢？
@@ -39,5 +54,5 @@ Heuristic Learning 最大的意义是让我们重新思考解决问题的方式�
 
 <figure>
   <img src="/assets/blog/heuristic-learning/pen_code_decoded.svg" alt="把 365 字节转笔天书翻译成人话左右对照图">
-  <figcaption>把 365 字节灵巧手转笔“天书”翻译成人话：拆开 Code Golf 外壳后，本质是离线搜索出的 8×22 量化关节角度表（176 字符）加上初始相位对齐的 48 步开环循环。</figcaption>
+  <figcaption>图 6：把 365 字节灵巧手转笔“天书”翻译成人话：拆开 Code Golf 外壳后，本质是离线搜索出的 8×22 量化关节角度表（176 字符）加上初始相位对齐的 48 步开环循环。</figcaption>
 </figure>
