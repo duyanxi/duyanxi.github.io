@@ -1,0 +1,80 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{ page.summary | default: page.excerpt | strip_html | normalize_whitespace | truncate: 160 | escape }}">
+<title>{{ page.title }} | Yanxi Du</title>
+<link rel="stylesheet" href="{{ '/assets/homepage/style.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/homepage/blog.css' | relative_url }}">
+{% if page.math != false %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.querySelector('.article-body'), {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '\\[', right: '\\]', display: true}
+    ],
+    throwOnError: false
+  });"></script>
+{% endif %}
+</head>
+
+<body>
+<div class="page">
+<nav aria-label="Main navigation">
+  <a href="{{ '/#home' | relative_url }}">Home</a>
+  <a href="{{ '/#updates' | relative_url }}">Updates</a>
+  <a href="{{ '/#publications' | relative_url }}">Publications</a>
+  <a href="{{ '/#projects' | relative_url }}">Projects</a>
+  <a href="{{ '/#background' | relative_url }}">Background</a>
+  <a class="active" href="{{ '/blog/' | relative_url }}">Blog</a>
+</nav>
+
+<main>
+  <article class="article">
+    <a class="article-back" href="{{ '/blog/' | relative_url }}">← All Posts</a>
+
+    <header class="article-header">
+      <h1>{{ page.title }}</h1>
+      <div class="article-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+        {% assign words = content | strip_html | number_of_words %}
+        {% assign mins = words | divided_by: 220 %}
+        {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+        <span>· {{ mins }} min read</span>
+        {% if page.tags and page.tags.size > 0 %}
+        <div class="post-tags">
+          {% for tag in page.tags %}
+          <span class="tag-pill">{{ tag }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </header>
+
+    <div class="article-body">
+      {{ content }}
+    </div>
+
+    {% if page.previous.url or page.next.url %}
+    <div class="article-nav" role="navigation" aria-label="Post navigation">
+      {% if page.previous.url %}
+      <a class="article-nav-prev" href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>
+      {% endif %}
+      {% if page.next.url %}
+      <a class="article-nav-next" href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </article>
+</main>
+
+<footer class="footer">© Yanxi Du</footer>
+</div>
+</body>
+</html>

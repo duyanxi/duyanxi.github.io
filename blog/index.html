@@ -1,0 +1,71 @@
+---
+layout: blog
+title: Blog
+description: Research notes, project write-ups, and engineering logs by Yanxi Du.
+---
+<header class="blog-header">
+  <h1>Blog</h1>
+  <p class="blog-subtitle">Research notes, project write-ups, and engineering logs in embodied AI and 3D vision.</p>
+  {% assign sorted_tags = site.tags | sort %}
+  {% if sorted_tags.size > 0 %}
+  <div class="tag-bar" role="group" aria-label="Filter posts by tag">
+    <button type="button" class="tag-btn is-active" data-tag="all">All ({{ site.posts.size }})</button>
+    {% for tag_pair in sorted_tags %}
+    {% assign tag_name = tag_pair[0] %}
+    <button type="button" class="tag-btn" data-tag="{{ tag_name | downcase | escape }}">{{ tag_name }}</button>
+    {% endfor %}
+  </div>
+  {% endif %}
+</header>
+
+<section class="section">
+  {% if site.posts.size > 0 %}
+  <ul class="post-list" id="post-list">
+    {% for post in site.posts %}
+    {% capture tag_list %}{% for tag in post.tags %}{{ tag | downcase }}|{% endfor %}{% endcapture %}
+    <li class="post-item" data-tags="|{{ tag_list | escape }}">
+      <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      <div>
+        <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        {% if post.summary %}
+        <p class="post-excerpt">{{ post.summary }}</p>
+        {% elsif post.excerpt %}
+        <p class="post-excerpt">{{ post.excerpt | strip_html | truncate: 180 }}</p>
+        {% endif %}
+        {% if post.tags and post.tags.size > 0 %}
+        <div class="post-tags">
+          {% for tag in post.tags %}
+          <span class="tag-pill">{{ tag }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty-state">No posts yet. Coming soon.</p>
+  {% endif %}
+</section>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.tag-btn');
+  var items = document.querySelectorAll('#post-list .post-item');
+  if (!buttons.length || !items.length) return;
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var selected = btn.getAttribute('data-tag');
+      buttons.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      items.forEach(function (item) {
+        if (selected === 'all') {
+          item.classList.remove('is-hidden');
+        } else {
+          var tags = item.getAttribute('data-tags') || '';
+          item.classList.toggle('is-hidden', tags.indexOf('|' + selected + '|') === -1);
+        }
+      });
+    });
+  });
+})();
+</script>

@@ -1,0 +1,31 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{ page.description | default: 'Blog and research notes by Yanxi Du.' | escape }}">
+<title>{{ page.title | default: 'Blog' }} | Yanxi Du</title>
+<link rel="stylesheet" href="{{ '/assets/homepage/style.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/homepage/blog.css' | relative_url }}">
+</head>
+
+<body>
+<div class="page">
+<nav aria-label="Main navigation">
+  <a href="{{ '/#home' | relative_url }}">Home</a>
+  <a href="{{ '/#updates' | relative_url }}">Updates</a>
+  <a href="{{ '/#publications' | relative_url }}">Publications</a>
+  <a href="{{ '/#projects' | relative_url }}">Projects</a>
+  <a href="{{ '/#background' | relative_url }}">Background</a>
+  <a class="active" href="{{ '/blog/' | relative_url }}">Blog</a>
+</nav>
+
+<main>
+  {{ content }}
+</main>
+
+<footer class="footer">© Yanxi Du</footer>
+</div>
+</body>
+</html>
